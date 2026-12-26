@@ -1,0 +1,24 @@
+# Python virtual environments
+.venv/
+.venv-1/
+.venv311/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Environment variables
+.env
+
+# Large datasets (keep folder structure and README)
+data/cic-ids2017/*.csv
+data/cic-ids2017/*.zip
+data/synthetic/*.jsonl
+data/synthetic/*.csv
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
