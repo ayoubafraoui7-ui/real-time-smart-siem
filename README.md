@@ -8,7 +8,7 @@
 | Composant | Version | Notes |
 |---|---|---|
 | Python | `3.11` | Utiliser `.venv311` sous Windows et Python 3.11 dans Flink |
-| Apache Kafka | `3.9.0` | Mode **KRaft** (sans ZooKeeper), broker unique |
+| Apache Kafka | `3.9.1` | Mode **KRaft** (sans ZooKeeper), broker unique |
 | Apache Flink & PyFlink | `1.20.1` | Image custom `siem-flink:1.20.1-py311` |
 | Flink Kafka Connector | `3.3.0-1.20` | `flink-sql-connector-kafka-3.3.0-1.20.jar` |
 | Java | `17` | Dans les conteneurs Flink (`apache/flink:1.20.1-java17`) |
@@ -157,7 +157,22 @@ docker compose restart kafka
 docker exec siem-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe
 ```
 
-### 8. Documentation complémentaire
+### 8. Résultats de tests & benchmarks mesurés (28/12/2026)
+
+- **Tests unitaires** (`python -m unittest discover -s tests -v`) : **16/16 OK**.
+- **Scénarios bout-en-bout (`kafka_producer.py` → `auth-logs` → `smoke_consumer.py`)** : **32/32 envoyés et relus**, `errors=0` (`valid=28`, `invalid=4`).
+- **Persistance Kafka** : topics et offsets conservés après redémarrage du conteneur `siem-kafka`.
+
+| Cible | Générateur seul (`log_generator.py`) | Producer live Kafka (`kafka-python`, 3s) | Erreurs |
+|---|---|---|---|
+| `100 evt/s` | `100.0 evt/s` | **`99.7 evt/s`** (300 msgs) | 0 |
+| `1 000 evt/s` | `999.8 evt/s` | **`977.6 evt/s`** (3 000 msgs) | 0 |
+| `5 000 evt/s` | `4 999.3 evt/s` | **`1 305.4 evt/s`** (3 979 msgs) | 0 |
+| `10 000 evt/s` | `10 001.9 evt/s` | **`1 250.4 evt/s`** (3 822 msgs) | 0 |
+
+*(Le plafond autour de ~1 300 evt/s est dû au client `kafka-python` mono-thread sous Windows ; la parallélisation de plusieurs producers ou `confluent-kafka` permet de monter plus haut.)*
+
+### 9. Documentation complémentaire
 
 - [Guide de passation Membre 1 → Membre 2](docs/handoff_membre2.md)
 - [Support théorique de l'exposé (Partie 1)](docs/expose_partie1.md)

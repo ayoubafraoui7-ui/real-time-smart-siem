@@ -20,7 +20,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-- **Kafka (depuis Windows)** : `localhost:9092`
+- **Kafka (3.9.1 KRaft, depuis Windows)** : `localhost:9092`
 - **Kafka (depuis un conteneur Flink)** : `kafka:29092`
 - **Flink Web UI** : http://localhost:8081
 - **Topics créés automatiquement par `kafka-init`** :

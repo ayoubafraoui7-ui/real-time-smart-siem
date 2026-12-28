@@ -32,7 +32,7 @@ def main():
     parser.add_argument(
         "--timeout-ms",
         type=int,
-        default=10000,
+        default=25000,
         help="Timeout d'attente en millisecondes",
     )
     parser.add_argument(

@@ -1,4 +1,4 @@
-# Validation end-to-end de la Partie 1 (à exécuter une fois Docker Desktop démarré)
+﻿# Validation end-to-end de la Partie 1 (à exécuter une fois Docker Desktop démarré)
 # Couvre l'Étape 7 du Guide 1 : conteneurs, Flink UI, topics, producer, consumer, persistance.
 
 $ErrorActionPreference = "Stop"
@@ -22,7 +22,7 @@ Write-Host "`n=== 5. Consommation et validation JSON depuis auth-logs ===" -Fore
 
 Write-Host "`n=== 6. Verification version Python 3.11 + PyFlink + Kafka Connector dans Flink ===" -ForegroundColor Cyan
 docker exec siem-flink-jobmanager python3 --version
-docker exec siem-flink-jobmanager python3 -c "import pyflink; print('PyFlink:', pyflink.__version__)"
+docker exec siem-flink-jobmanager python3 -c "import importlib.metadata; print('PyFlink:', importlib.metadata.version('apache-flink'))"
 docker exec siem-flink-jobmanager ls -lh /opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar
 
 Write-Host "`n=== 7. Test de persistance (redemarrage Kafka) ===" -ForegroundColor Cyan

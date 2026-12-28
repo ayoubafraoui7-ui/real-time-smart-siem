@@ -1,6 +1,6 @@
 services:
   kafka:
-    image: apache/kafka:${KAFKA_VERSION:-3.9.0}
+    image: apache/kafka:${KAFKA_VERSION:-3.9.1}
     container_name: siem-kafka
     hostname: kafka
     ports:
@@ -33,7 +33,7 @@ services:
       start_period: 20s
 
   kafka-init:
-    image: apache/kafka:${KAFKA_VERSION:-3.9.0}
+    image: apache/kafka:${KAFKA_VERSION:-3.9.1}
     container_name: siem-kafka-init
     depends_on:
       kafka:

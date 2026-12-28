@@ -54,7 +54,7 @@ Dans notre mini-SIEM temps réel, l'objectif est de **réduire la latence de dé
 flowchart LR
     GEN["Python 3.11\nlog_generator.py + scenarios.py"] --> PROD["kafka_producer.py\n(clé = source_ip)"]
     CIC["Dataset CIC-IDS2017\nreplay_cic.py (schéma distinct)"] -.->|"expérimentation\ncomplémentaire"| FLOWS[("Topic: network-flows")]
-    PROD -->|"localhost:9092"| KAFKA["Apache Kafka 3.9.0\n(Mode KRaft, 1 broker)"]
+    PROD -->|"localhost:9092"| KAFKA["Apache Kafka 3.9.1\n(Mode KRaft, 1 broker)"]
 
     subgraph TOPICS["Topics Kafka (RF = 1)"]
         T1[("auth-logs\n(3 partitions)")]
@@ -75,7 +75,7 @@ flowchart LR
 | Composant | Version | Justification |
 |---|---|---|
 | Python | `3.11` | Compatibilité officielle et stable avec PyFlink `1.20.1` |
-| Apache Kafka | `3.9.0` (KRaft) | Suppression de ZooKeeper, déploiement plus léger et moderne |
+| Apache Kafka | `3.9.1` (KRaft) | Suppression de ZooKeeper, déploiement plus léger et moderne |
 | Apache Flink / PyFlink | `1.20.1` | Traitement *stream* à faible latence, fenêtres temporelles et gestion des *watermarks* |
 | Flink Kafka Connector | `3.3.0-1.20` | JAR *shaded* compatible Flink `1.20.x` (`flink-sql-connector-kafka`) |
 | Java | `17` | Runtime requis par Flink `1.20.1` |
