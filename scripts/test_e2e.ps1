@@ -11,7 +11,7 @@ Write-Host "`n=== 2. Accessibilite de Flink UI (http://localhost:8081/overview) 
 $flink = Invoke-RestMethod -Uri "http://localhost:8081/overview" -TimeoutSec 10
 $flink | Format-List
 
-Write-Host "`n=== 3. Verification des 4 topics Kafka ===" -ForegroundColor Cyan
+Write-Host "`n=== 3. Verification des 5 topics Kafka ===" -ForegroundColor Cyan
 docker exec siem-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --describe
 
 Write-Host "`n=== 4. Envoi des scenarios vers auth-logs ===" -ForegroundColor Cyan

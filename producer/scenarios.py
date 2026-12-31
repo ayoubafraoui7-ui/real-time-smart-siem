@@ -79,9 +79,9 @@ def multiple_ips(username="admin", service="VPN", count=5):
 
 
 # Scenario 4: Success After Failures
-def success_after_failures(source_ip="192.168.1.200", username="admin", service="SSH", failures=3):
+def success_after_failures(source_ip="192.168.1.200", username="admin", service="SSH", failures=5):
     events = [
-        create_event(source_ip, username, "FAILED", service)
+        create_event(source_ip, username, "FAILED", service, event_time_offset=-0.01)
         for _ in range(failures)
     ]
     events.append(create_event(source_ip, username, "SUCCESS", service))

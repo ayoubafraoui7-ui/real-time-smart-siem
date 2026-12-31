@@ -22,6 +22,8 @@ docker exec "${CONTAINER_NAME}" /opt/kafka/bin/kafka-topics.sh \
   --bootstrap-server kafka:29092 \
   --create --if-not-exists --topic invalid-logs --partitions 1 --replication-factor 1
 
+docker exec "$CONTAINER_NAME" /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic security-prealerts --partitions 3 --replication-factor 1
+
 echo "--- Topics list ---"
 docker exec "${CONTAINER_NAME}" /opt/kafka/bin/kafka-topics.sh \
   --bootstrap-server kafka:29092 --list

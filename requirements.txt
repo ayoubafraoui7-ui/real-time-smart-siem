@@ -1,0 +1,5 @@
+-r producer/requirements.txt
+mmh3==5.1.0
+numpy==1.24.4
+matplotlib>=3.7,<3.10
+psutil

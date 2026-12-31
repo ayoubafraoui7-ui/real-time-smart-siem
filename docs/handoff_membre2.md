@@ -5,7 +5,7 @@ Ce guide vérifie toutes les conditions de validation avant de transmettre le d�
 ## 1. Cloner le dépôt et préparer Python 3.11
 
 ```powershell
-git clone <URL_DU_REPO_GITHUB>
+git clone https://github.com/ayoubafraoui7-ui/real-time-smart-siem.git
 cd real-time-smart-siem
 py -3.11 -m venv .venv311
 .\.venv311\Scripts\Activate.ps1
@@ -25,6 +25,7 @@ docker compose ps
 - **Flink Web UI** : http://localhost:8081
 - **Topics créés automatiquement par `kafka-init`** :
   - `auth-logs` (3 partitions, RF=1)
+  - `security-prealerts` (3 partitions, RF=1)
   - `security-alerts` (3 partitions, RF=1)
   - `security-metrics` (1 partition, RF=1)
   - `invalid-logs` (1 partition, RF=1)
@@ -93,6 +94,8 @@ Exemple de soumission d'un job :
 ```powershell
 docker exec -it siem-flink-jobmanager flink run -py /opt/flink/usrlib/mon_job.py
 ```
+
+[Lancer le pipeline intégré](membre2.md)
 
 ## 7. Script de validation complète (après `docker compose up -d --build`)
 

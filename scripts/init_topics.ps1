@@ -1,9 +1,10 @@
-# Initialize and verify the 4 SIEM Kafka topics (replication factor = 1)
+# Initialize and verify the 5 SIEM Kafka topics (replication factor = 1)
 $Container = "siem-kafka"
 $Bootstrap = "kafka:29092"
 
 $Topics = @(
     @{ Name = "auth-logs";        Partitions = 3 },
+    @{ Name = "security-prealerts"; Partitions = 3 },
     @{ Name = "security-alerts";  Partitions = 3 },
     @{ Name = "security-metrics"; Partitions = 1 },
     @{ Name = "invalid-logs";     Partitions = 1 }

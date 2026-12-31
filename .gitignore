@@ -22,3 +22,9 @@ data/synthetic/*.csv
 .idea/
 .DS_Store
 Thumbs.db
+
+/results/
+/checkpoints/
+/savepoints/
+*.sqlite
+*.log

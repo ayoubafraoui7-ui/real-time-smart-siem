@@ -51,6 +51,7 @@ services:
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$BS --create --if-not-exists --topic ${TOPIC_SECURITY_ALERTS:-security-alerts} --partitions 3 --replication-factor 1
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$BS --create --if-not-exists --topic ${TOPIC_SECURITY_METRICS:-security-metrics} --partitions 1 --replication-factor 1
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$BS --create --if-not-exists --topic ${TOPIC_INVALID_LOGS:-invalid-logs} --partitions 1 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$BS --create --if-not-exists --topic ${TOPIC_SECURITY_PREALERTS:-security-prealerts} --partitions 3 --replication-factor 1
         echo "--- Topics created ---"
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server $$BS --list
         echo "--- Topics details ---"
@@ -67,6 +68,11 @@ services:
     ports:
       - "${FLINK_UI_PORT:-8081}:8081"
     environment:
+      TOPIC_AUTH_LOGS: ${TOPIC_AUTH_LOGS:-auth-logs}
+      TOPIC_SECURITY_ALERTS: ${TOPIC_SECURITY_ALERTS:-security-alerts}
+      TOPIC_SECURITY_PREALERTS: ${TOPIC_SECURITY_PREALERTS:-security-prealerts}
+      TOPIC_SECURITY_METRICS: ${TOPIC_SECURITY_METRICS:-security-metrics}
+      TOPIC_INVALID_LOGS: ${TOPIC_INVALID_LOGS:-invalid-logs}
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
         jobmanager.memory.process.size: 1600m
@@ -76,7 +82,10 @@ services:
     volumes:
       - flink_checkpoints:/opt/flink/checkpoints
       - flink_savepoints:/opt/flink/savepoints
-      - ./flink/jobs:/opt/flink/usrlib
+      - ./flink/jobs:/opt/flink/usrlib:ro
+      - ./flink:/opt/siem/flink:ro
+      - ./results:/opt/siem/results
+      - ./savepoints:/opt/siem/savepoints
     networks:
       - siem-net
     healthcheck:
@@ -95,6 +104,11 @@ services:
       jobmanager:
         condition: service_healthy
     environment:
+      TOPIC_AUTH_LOGS: ${TOPIC_AUTH_LOGS:-auth-logs}
+      TOPIC_SECURITY_ALERTS: ${TOPIC_SECURITY_ALERTS:-security-alerts}
+      TOPIC_SECURITY_PREALERTS: ${TOPIC_SECURITY_PREALERTS:-security-prealerts}
+      TOPIC_SECURITY_METRICS: ${TOPIC_SECURITY_METRICS:-security-metrics}
+      TOPIC_INVALID_LOGS: ${TOPIC_INVALID_LOGS:-invalid-logs}
       FLINK_PROPERTIES: |
         jobmanager.rpc.address: jobmanager
         taskmanager.numberOfTaskSlots: ${FLINK_TASK_SLOTS:-4}
@@ -104,7 +118,10 @@ services:
     volumes:
       - flink_checkpoints:/opt/flink/checkpoints
       - flink_savepoints:/opt/flink/savepoints
-      - ./flink/jobs:/opt/flink/usrlib
+      - ./flink/jobs:/opt/flink/usrlib:ro
+      - ./flink:/opt/siem/flink:ro
+      - ./results:/opt/siem/results
+      - ./savepoints:/opt/siem/savepoints
     networks:
       - siem-net
 
