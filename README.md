@@ -1,7 +1,11 @@
-# Real-Time Smart SIEM — Partie 1 (Collecte, Ingestion & Infrastructure)
+# Real-Time Smart SIEM — Collecte, ingestion et traitement Flink
 
 **Module :** Temps réel — Pr. Hafsa OUCHRA (2026–2027)  
 **Rôle :** Infrastructure Docker (Kafka KRaft + Flink/PyFlink), topics Kafka, générateur de logs synthétiques, Kafka Producer, étude/replay CIC-IDS2017 et tests de validation.
+
+## Partie 2 — Traitement temps réel
+
+[Installation, lancement et test commun](docs/membre2.md) · [Soutenance](docs/SOUTENANCE.md) · [Sorties pour le dashboard](docs/INTEGRATION_DASHBOARD.md)
 
 ## Versions & Choix techniques communs
 
@@ -23,6 +27,7 @@
 | Topic | Partitions | Rôle |
 |---|---|---|
 | `auth-logs` | 3 | Logs d'authentification entrants (clé = `source_ip`) |
+| `security-prealerts` | 3 | Préalertes IP provisoires |
 | `security-alerts` | 3 | Alertes générées par Flink |
 | `security-metrics` | 1 | Statistiques calculées par Flink |
 | `invalid-logs` | 1 | Événements invalides |
@@ -101,7 +106,7 @@ docker compose ps
 ```
 
 - Interface Flink : http://localhost:8081
-- Les 4 topics sont créés automatiquement par le service `kafka-init`.
+- Les 5 topics sont créés automatiquement par le service `kafka-init`.
 
 Vérifier / recréer les topics manuellement :
 
@@ -160,7 +165,7 @@ docker exec siem-kafka /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:2
 ### 8. Résultats de tests & benchmarks mesurés (28/12/2026)
 
 - **Tests unitaires** (`python -m unittest discover -s tests -v`) : **16/16 OK**.
-- **Scénarios bout-en-bout (`kafka_producer.py` → `auth-logs` → `smoke_consumer.py`)** : **32/32 envoyés et relus**, `errors=0` (`valid=28`, `invalid=4`).
+- **Scénarios bout-en-bout (`kafka_producer.py` → `auth-logs` → `smoke_consumer.py`)** : Au commit e10cbca avant alignement du seuil, **32/32 envoyés et relus**, `errors=0` (`valid=28`, `invalid=4`).
 - **Persistance Kafka** : topics et offsets conservés après redémarrage du conteneur `siem-kafka`.
 
 | Cible | Générateur seul (`log_generator.py`) | Producer live Kafka (`kafka-python`, 3s) | Erreurs |

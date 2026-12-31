@@ -72,7 +72,9 @@ class TestScenarios(unittest.TestCase):
 
     def test_success_after_failures(self):
         events = scenarios.success_after_failures()
-        self.assertEqual([e["status"] for e in events], ["FAILED", "FAILED", "FAILED", "SUCCESS"])
+        self.assertEqual([e["status"] for e in events], ["FAILED"] * 5 + ["SUCCESS"])
+        self.assertLess(events[-2]["timestamp"], events[-1]["timestamp"])
+        self.assertEqual(len(scenarios.success_after_failures(failures=3)), 4)
         self.assertEqual(len({e["source_ip"] for e in events}), 1)
 
     def test_late_events(self):

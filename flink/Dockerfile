@@ -31,7 +31,7 @@ ENV PYTHON_EXECUTABLE=/usr/bin/python3.11 \
 # Install PyFlink matching Flink 1.20.1
 RUN python3.11 -m pip install --no-cache-dir \
         apache-flink==1.20.1 \
-        kafka-python>=2.0.2
+        "kafka-python>=2.0.2" mmh3==5.1.0
 
 # Download Flink SQL Kafka Connector 3.3.0-1.20 (shaded JAR for PyFlink & Flink SQL)
 RUN wget -q -O /opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar \
@@ -41,5 +41,6 @@ RUN wget -q -O /opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar \
 RUN mkdir -p /opt/flink/checkpoints /opt/flink/savepoints /opt/flink/usrlib && \
     chown -R flink:flink /opt/flink/checkpoints /opt/flink/savepoints /opt/flink/usrlib /opt/flink/lib/flink-sql-connector-kafka-3.3.0-1.20.jar
 
+ENV PYTHONPATH=/opt/siem
 USER flink
 WORKDIR /opt/flink
